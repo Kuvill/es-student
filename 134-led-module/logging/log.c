@@ -1,4 +1,5 @@
 #include "log.h"
+#include "../device/device.h"
 
 void log_version(void) {
 	printf("device: %s %s, build %s %s, log level %d\n",

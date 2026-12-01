@@ -2,9 +2,6 @@
 
 #include <stdio.h>
 
-#define DEVICE_NAME "es-led-modue"
-#define FIRMWARE_VERSION "1.0.0"
-
 // i wish c have some like enum, to enumerate things...
 #define LOG_LEVEL_ERR 1
 #define LOG_LEVEL_INF 2

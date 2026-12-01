@@ -14,6 +14,7 @@ add_executable(${PROJECT_NAME}
     ${CMAKE_CURRENT_SOURCE_DIR}/main.c
     ${CMAKE_CURRENT_SOURCE_DIR}/led/led.c
     ${CMAKE_CURRENT_SOURCE_DIR}/logging/log.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/logging/device.c
 )
 
 target_include_directories(${PROJECT_NAME} PRIVATE
@@ -23,6 +24,10 @@ target_include_directories(${PROJECT_NAME} PRIVATE
 
 target_link_libraries(${PROJECT_NAME}
     pico_stdlib
+)
+
+target_compile_definitions(${PROJECT_NAME} PRIVATE
+	DEVICE_BOARD="${PICO_BOARD}"
 )
 
 pico_set_linker_script(${PROJECT_NAME}
