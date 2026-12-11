@@ -1,7 +1,7 @@
 #include "firmware.h"
 #include "platform/platform.h"
 #include "logging/log.h"
-#include "stdio-text-protocol/stdio-text-protocol.h"
+#include "stdio-text-protocol.h"
 #include "profiling/profiling.h"
 #include "api/api.h"
 #include "led-task/led-task.h"
