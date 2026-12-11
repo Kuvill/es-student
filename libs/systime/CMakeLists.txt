@@ -1,0 +1,4 @@
+add_library(systime src/systime.c)
+target_include_directories(systime PUBLIC include)
+target_link_libraries(systime PRIVATE pico_stdlib)
+
