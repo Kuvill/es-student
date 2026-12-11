@@ -1,0 +1,53 @@
+задание: 2.2.5
+проект: 221-command-time
+устройство: 2e8a:000a
+серийный номер: 65E24C8358B97F62
+порт: /dev/ttyACM0
+начало: 2026-12-12T14:47:58
+   0.021 --> clk_info
+   0.047 <-- clk_ref 12000 12000
+   0.048 <-- clk_sys 125000 125000
+   0.049 <-- clk_peri 125000 125000
+   0.050 <-- clk_usb 48000 48000
+   0.051 <-- clk_adc 48000 48000
+   0.052 <-- rosc 6400
+   1.021 --> main_time_reset
+   1.047 <-- main_time: reset
+   3.021 --> main_time_exec
+   3.047 <-- main_time avg_us: 0.0 max_us: 0.0
+   4.021 --> calc_pi
+   4.047 <-- calc_pi: started
+   7.241 <-- calc_pi: 3.14159265 iterations: 40000000
+  10.021 --> clk_sys_low
+  10.047 <-- clk_sys: 48000 kHz
+  11.021 --> clk_info
+  11.047 <-- clk_ref 12000 12000
+  11.048 <-- clk_sys 48000 48000
+  11.049 <-- clk_peri 48000 48000
+  11.050 <-- clk_usb 48000 48000
+  11.051 <-- clk_adc 48000 48000
+  11.052 <-- rosc 6400
+  12.021 --> uptime
+  12.047 <-- uptime: 13530 ms
+  14.021 --> uptime
+  14.047 <-- uptime: 15530 ms
+  15.021 --> main_time_reset
+  15.047 <-- main_time: reset
+  17.021 --> main_time_exec
+  17.047 <-- main_time avg_us: 0.0 max_us: 0.0
+  18.021 --> calc_pi
+  18.047 <-- calc_pi: started
+  26.321 <-- calc_pi: 3.14159265 iterations: 40000000
+  29.021 --> clk_sys_default
+  29.047 <-- clk_sys: 125000 kHz
+  30.021 --> clk_info
+  30.047 <-- clk_ref 12000 12000
+  30.048 <-- clk_sys 125000 125000
+  30.049 <-- clk_peri 125000 125000
+  30.050 <-- clk_usb 48000 48000
+  30.051 <-- clk_adc 48000 48000
+  30.052 <-- rosc 6400
+  31.021 --> calc_pi
+  31.047 <-- calc_pi: started
+  34.241 <-- calc_pi: 3.14159265 iterations: 40000000
+итог: отправлено команд 14, принято строк 32
