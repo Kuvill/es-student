@@ -1,7 +1,7 @@
 задание: 2.1.1
 проект: 211-command-usb
 устройство: 2e8a:000a
-серийный номер:  65E24C8358B97F62
+серийный номер: 65E24C8358B97F62
 порт: /dev/ttyACM0
 начало: 2026-12-12T11:54:45
    0.000 --> enable
@@ -18,7 +18,7 @@
    2.386 <-- project: 211-command-usb
    2.387 <-- repo: https://github.com/kuvill/es-student
    2.387 <-- board: pico
-   2.388 <-- serial: 50543165410C5F9C
+   2.388 <-- serial: 65E24C8358B97F62
    2.389 <-- chip: manufacturer 0x927, part 0x0002, revision 2
    2.390 <-- pico-sdk: 2.3.0
    3.393 --> nosuchcommand
