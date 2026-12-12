@@ -6,7 +6,7 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
 include(pico_sdk_import.cmake)
 
-project(123_led_button_bounce)
+project(123_led_button_debounce)
 
 pico_sdk_init()
 
