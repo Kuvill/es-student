@@ -9,15 +9,15 @@
    0.421 --> boot_info
    0.447 <-- led: on
    0.821 --> uptime
-   0.847 <-- uptime: 1930 ms
+   0.847 <-- uptime: 2323 ms
    1.221 --> boot_info
    1.247 <-- led: off
    1.621 --> uptime
-   1.647 <-- uptime: 2334 ms
+   1.647 <-- uptime: 3123 ms
    2.021 --> boot_info
    2.047 <-- led: on
    2.421 --> uptime
-   2.447 <-- uptime: 2737 ms
+   2.447 <-- uptime: 3923 ms
    2.821 --> boot_info
    2.847 <-- led: off
 итог: отправлено команд 8, принято строк 8

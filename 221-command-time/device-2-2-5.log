@@ -14,16 +14,16 @@
    1.021 --> main_time_reset
    1.047 <-- main_time: reset
    3.021 --> main_time_exec
-   3.047 <-- main_time avg_us: 0.0 max_us: 0.0
+   3.047 <-- main_time avg_us: 2.0 max_us: 4.4
    4.021 --> calc_pi
    4.047 <-- calc_pi: started
-   7.241 <-- calc_pi: 3.14159265 iterations: 40000000
+   7.241 <-- calc_pi: 3.14159265 iterations: 40000000 elapsed_us: 3194122
   10.021 --> clk_sys_low
-  10.047 <-- clk_sys: 48000 kHz
+  10.047 <-- clk_sys: 62500 kHz
   11.021 --> clk_info
   11.047 <-- clk_ref 12000 12000
-  11.048 <-- clk_sys 48000 48000
-  11.049 <-- clk_peri 48000 48000
+  11.048 <-- clk_sys 62500 62500
+  11.049 <-- clk_peri 62500 62500
   11.050 <-- clk_usb 48000 48000
   11.051 <-- clk_adc 48000 48000
   11.052 <-- rosc 6400
@@ -34,10 +34,10 @@
   15.021 --> main_time_reset
   15.047 <-- main_time: reset
   17.021 --> main_time_exec
-  17.047 <-- main_time avg_us: 0.0 max_us: 0.0
+  17.047 <-- main_time avg_us: 2.3 max_us: 4.9
   18.021 --> calc_pi
   18.047 <-- calc_pi: started
-  26.321 <-- calc_pi: 3.14159265 iterations: 40000000
+  24.470 <-- calc_pi: 3.14159265 iterations: 40000000 elapsed_us: 6423410
   29.021 --> clk_sys_default
   29.047 <-- clk_sys: 125000 kHz
   30.021 --> clk_info
@@ -49,5 +49,5 @@
   30.052 <-- rosc 6400
   31.021 --> calc_pi
   31.047 <-- calc_pi: started
-  34.241 <-- calc_pi: 3.14159265 iterations: 40000000
+  34.241 <-- calc_pi: 3.14159265 iterations: 40000000 elapsed_us: 3194850
 итог: отправлено команд 14, принято строк 32

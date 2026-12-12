@@ -7,16 +7,16 @@
    0.021 --> main_time_reset
    0.047 <-- main_time: reset
    2.024 --> main_time_exec
-   2.050 <-- main_time avg_us: 0.0 max_us: 0.0
+   2.050 <-- main_time avg_us: 2.1 max_us: 4.7
    3.024 --> calc_pi
    3.050 <-- calc_pi: started
-   6.271 <-- calc_pi: 3.14159265 iterations: 40000000
+   6.271 <-- calc_pi: 3.14159265 iterations: 40000000 elapsed_us: 3198712
    9.024 --> main_time_exec
-   9.050 <-- main_time avg_us: 1.5 max_us: 4.0
+   9.050 <-- main_time avg_us: 8.4 max_us: 3198712
   14.024 --> main_time_exec
-  14.050 <-- main_time avg_us: 1.5 max_us: 4.0
+  14.050 <-- main_time avg_us: 2.1 max_us: 4.7
   15.024 --> main_time_reset
   15.050 <-- main_time: reset
   16.024 --> main_time_exec
-  16.050 <-- main_time avg_us: 0.0 max_us: 0.0
+  16.050 <-- main_time avg_us: 2.1 max_us: 4.7
 итог: отправлено команд 7, принято строк 8
