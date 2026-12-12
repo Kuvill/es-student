@@ -16,7 +16,7 @@
    2.391 <-- info
    2.392 <-- dbg read_line:102 got info
    2.392 <-- project: 211-command-usb
-   2.394 <-- repo: https://github.com/CharismaID/es-student
+   2.394 <-- repo: https://github.com/kuvill/es-student
    2.394 <-- board: pico
    2.394 <-- serial: 50543165410C5F9C
    2.396 <-- chip: manufacturer 0x927, part 0x0002, revision 2
