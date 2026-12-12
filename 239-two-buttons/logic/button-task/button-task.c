@@ -1,52 +1,115 @@
 #include "button-task/button-task.h"
 #include "systime/systime.h"
-#define DEBOUNCE_US 20000u
-#define LONG_PRESS_US 1000000u
-typedef enum { RELEASED, DEBOUNCE_PRESS, PRESSED, DEBOUNCE_RELEASE } button_state_t;
+#include <stddef.h>
+
+#define DEBOUNCE_TIME_US 20000
+#define LONG_PRESS_TIME_US 1000000 
+
+typedef enum { BUTTON_STATE_RELEASED, BUTTON_STATE_PRESSING, BUTTON_STATE_PRESSED, BUTTON_STATE_RELEASING } button_state_t;
+
 typedef struct {
     button_state_t state;
-    uint64_t changed_us, pressed_us;
-    uint32_t presses;
-    bool long_fired;
-    button_task_callback_t on_press, on_long_press;
-} button_t;
-static button_t buttons[PLATFORM_BUTTON_COUNT];
-void button_task_init(platform_button_t id, button_task_callback_t on_press, button_task_callback_t on_long_press) {
-    if (id >= PLATFORM_BUTTON_COUNT) return;
-    buttons[id] = (button_t){ .on_press = on_press, .on_long_press = on_long_press };
+    uint64_t last_change_us;
+    uint32_t press_count;
+    button_task_callback_t on_short_press;
+    button_task_callback_t on_long_press;
+    uint64_t press_start_us;
+    bool long_reported;
+} button_context_t;
+
+static button_context_t buttons[PLATFORM_BUTTON_COUNT];
+
+void button_task_init(platform_button_t button, button_task_callback_t on_short_press, button_task_callback_t on_long_press)
+{
+    if (button >= PLATFORM_BUTTON_COUNT) return;
+    buttons[button].state = BUTTON_STATE_RELEASED;
+    buttons[button].last_change_us = systime_us();
+    buttons[button].press_count = 0;
+    buttons[button].on_short_press = on_short_press;
+    buttons[button].on_long_press = on_long_press;
+    buttons[button].long_reported = false;
 }
-void button_task_handle(void) {
+
+void button_task_handle(void)
+{
     uint64_t now = systime_us();
-    for (unsigned i = 0; i < PLATFORM_BUTTON_COUNT; ++i) {
-        button_t *b = &buttons[i]; bool down = platform_button_read((platform_button_t)i);
-        switch (b->state) {
-        case RELEASED: if (down) { b->state = DEBOUNCE_PRESS; b->changed_us = now; } break;
-        case DEBOUNCE_PRESS:
-            if (!down) b->state = RELEASED;
-            else if (now - b->changed_us >= DEBOUNCE_US) {
-                b->state = PRESSED; b->pressed_us = now; b->long_fired = false; b->presses++;
-                if (!b->on_long_press && b->on_press) b->on_press();
-            }
-            break;
-        case PRESSED:
-            if (!down) { b->state = DEBOUNCE_RELEASE; b->changed_us = now; }
-            else if (b->on_long_press && !b->long_fired && now - b->pressed_us >= LONG_PRESS_US) {
-                b->long_fired = true; b->on_long_press();
-            }
-            break;
-        case DEBOUNCE_RELEASE:
-            if (down) b->state = PRESSED;
-            else if (now - b->changed_us >= DEBOUNCE_US) {
-                b->state = RELEASED;
-                if (b->on_long_press && !b->long_fired && b->on_press) b->on_press();
-            }
-            break;
+
+    for (int i = 0; i < PLATFORM_BUTTON_COUNT; i++) {
+        bool pressed = platform_button_read((platform_button_t)i);
+        button_context_t *ctx = &buttons[i];
+
+        switch (ctx->state)
+        {
+            case BUTTON_STATE_RELEASED:
+                if (pressed) { 
+                    ctx->last_change_us = now; 
+                    ctx->state = BUTTON_STATE_PRESSING; 
+                }
+                break;
+                
+            case BUTTON_STATE_PRESSING:
+                if (!pressed) {
+                    
+                    ctx->state = BUTTON_STATE_RELEASED;
+                }
+                else if (now - ctx->last_change_us >= DEBOUNCE_TIME_US) {
+                    
+                    ctx->press_start_us = now;
+                    ctx->long_reported = false;
+                    ctx->state = BUTTON_STATE_PRESSED;
+                    
+                    
+                    if (ctx->on_long_press == NULL && ctx->on_short_press != NULL) {
+                        ctx->on_short_press();
+                        ctx->press_count++;
+                        ctx->long_reported = true; 
+                    }
+                }
+                break;
+                
+            case BUTTON_STATE_PRESSED:
+                if (!pressed) {
+                    ctx->last_change_us = now;
+                    ctx->state = BUTTON_STATE_RELEASING;
+                }
+                else if (!ctx->long_reported && ctx->on_long_press != NULL) {
+                   
+                    if (now - ctx->press_start_us >= LONG_PRESS_TIME_US) {
+                        ctx->on_long_press();
+                        ctx->press_count++;
+                        ctx->long_reported = true;
+                    }
+                }
+                break;
+                
+            case BUTTON_STATE_RELEASING:
+                if (pressed) {
+                    ctx->state = BUTTON_STATE_PRESSED;
+                }
+                else if (now - ctx->last_change_us >= DEBOUNCE_TIME_US) {
+                    ctx->state = BUTTON_STATE_RELEASED;
+                    
+                    
+                    if (!ctx->long_reported && ctx->on_short_press != NULL) {
+                        ctx->on_short_press();
+                        ctx->press_count++;
+                    }
+                    ctx->long_reported = false;
+                }
+                break;
         }
     }
 }
-bool button_task_is_pressed(platform_button_t id) {
-    if (id >= PLATFORM_BUTTON_COUNT) return false;
-    return buttons[id].state == PRESSED || buttons[id].state == DEBOUNCE_RELEASE;
-}
-uint32_t button_task_get_press_count(platform_button_t id) { return id < PLATFORM_BUTTON_COUNT ? buttons[id].presses : 0; }
 
+bool button_task_is_pressed(platform_button_t button)
+{
+    if (button >= PLATFORM_BUTTON_COUNT) return false;
+    button_state_t s = buttons[button].state;
+    return (s == BUTTON_STATE_PRESSING || s == BUTTON_STATE_PRESSED || s == BUTTON_STATE_RELEASING);
+}
+
+uint32_t button_task_get_press_count(platform_button_t button)
+{
+    if (button >= PLATFORM_BUTTON_COUNT) return 0;
+    return buttons[button].press_count;
+}

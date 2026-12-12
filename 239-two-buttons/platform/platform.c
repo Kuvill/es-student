@@ -1,13 +1,37 @@
 #include "platform/platform.h"
 #include "pico/stdlib.h"
+#include "hardware/gpio.h"
+
 #define LED_PIN 25
-static const uint button_pins[PLATFORM_BUTTON_COUNT] = {15, 14};
-void platform_init(void) {
-    stdio_init_all(); gpio_init(LED_PIN); gpio_set_dir(LED_PIN, GPIO_OUT);
-    for (unsigned i = 0; i < PLATFORM_BUTTON_COUNT; ++i) {
-        gpio_init(button_pins[i]); gpio_set_dir(button_pins[i], GPIO_IN); gpio_pull_up(button_pins[i]);
+#define BUTTON_1_PIN 15
+#define BUTTON_2_PIN 14
+
+void platform_init(void)
+{
+    stdio_init_all();
+    gpio_init(LED_PIN);
+    gpio_set_dir(LED_PIN, GPIO_OUT);
+    gpio_put(LED_PIN, 0);
+
+    gpio_init(BUTTON_1_PIN);
+    gpio_set_dir(BUTTON_1_PIN, GPIO_IN);
+    gpio_pull_up(BUTTON_1_PIN);
+
+    gpio_init(BUTTON_2_PIN);
+    gpio_set_dir(BUTTON_2_PIN, GPIO_IN);
+    gpio_pull_up(BUTTON_2_PIN);
+}
+
+void platform_led_set(bool on)
+{
+    gpio_put(LED_PIN, on);
+}
+
+bool platform_button_read(platform_button_t button)
+{
+    switch (button) {
+        case PLATFORM_BUTTON_LED: return !gpio_get(BUTTON_1_PIN);
+        case PLATFORM_BUTTON_PERIOD: return !gpio_get(BUTTON_2_PIN);
+        default: return false;
     }
 }
-void platform_led_set(bool on) { gpio_put(LED_PIN, on); }
-bool platform_button_read(platform_button_t button) { return button < PLATFORM_BUTTON_COUNT && !gpio_get(button_pins[button]); }
-

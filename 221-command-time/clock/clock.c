@@ -24,8 +24,8 @@ void uptime(void)
 {
     printf("uptime: %llu ms\n", (unsigned long long)(time_us_64() / 1000));
 }
-// set_sys_clock_khz calls set_sys_clock_pll, which selects the 48 MHz USB PLL
-// for clk_peri by default (PICO_CLOCK_ADJUST_PERI_CLOCK_WITH_SYS_CLOCK is 0).
+
+
 static void clk_sys_set(uint32_t khz)
 {
     if (set_sys_clock_khz(khz, false)) LOG_INF("clk_sys %u kHz\n", (unsigned)khz);
